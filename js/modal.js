@@ -1,29 +1,31 @@
-
 function getLogoColor(logo) {
-  const colors = ['teal', 'indigo', 'coral', 'accent', 'purple', 'green'];
-  const index = ((logo.charCodeAt(0) || 0) + (logo.charCodeAt(1) || 0)) % colors.length;
+  const colors = ["teal", "indigo", "coral", "accent", "purple", "green"];
+  const index =
+    ((logo.charCodeAt(0) || 0) + (logo.charCodeAt(1) || 0)) % colors.length;
   return colors[index];
 }
 
-
 function openJobDetail(jobId) {
-  const job = jobsData.find(j => j.id === jobId);
+  const job = jobsData.find((j) => j.id === jobId);
   if (!job) return;
 
-  const overlay = document.getElementById('job-detail-overlay');
-  const modal = document.getElementById('job-detail-modal');
+  const overlay = document.getElementById("job-detail-overlay");
+  const modal = document.getElementById("job-detail-modal");
   if (!overlay || !modal) return;
 
-  const logoColor = getLogoColor(job.logo || 'XX');
+  const logoColor = getLogoColor(job.logo || "XX");
 
   const responsibilitiesHTML = (job.responsibilities || [])
-    .map(r => `<li class="modal__list-item">${r}</li>`).join('');
+    .map((r) => `<li class="modal__list-item">${r}</li>`)
+    .join("");
 
   const requirementsHTML = (job.requirements || [])
-    .map(r => `<li class="modal__list-item">${r}</li>`).join('');
+    .map((r) => `<li class="modal__list-item">${r}</li>`)
+    .join("");
 
   const techTagsHTML = (job.tags || [])
-    .map(t => `<span class="tag">${t}</span>`).join('');
+    .map((t) => `<span class="tag">${t}</span>`)
+    .join("");
 
   const chips = [
     { icon: locationIcon(), label: job.location },
@@ -32,9 +34,13 @@ function openJobDetail(jobId) {
     { icon: barChartIcon(), label: job.level },
     { icon: gridIcon(), label: job.category },
   ];
-  const chipsHTML = chips.map(c => `
+  const chipsHTML = chips
+    .map(
+      (c) => `
     <span class="modal__chip">${c.icon} ${c.label}</span>
-  `).join('');
+  `,
+    )
+    .join("");
 
   modal.innerHTML = `
     <div class="modal__handle" aria-hidden="true"></div>
@@ -48,7 +54,7 @@ function openJobDetail(jobId) {
     <header class="modal__header">
       <div class="modal__company-row">
         <div class="modal__logo job-card__logo--${logoColor}" aria-hidden="true">
-          ${job.logo || '??'}
+          ${job.logo || "??"}
         </div>
         <div>
           <h2 class="modal__title">${job.title}</h2>
@@ -63,7 +69,7 @@ function openJobDetail(jobId) {
     <div class="modal__body">
       <section class="modal__section">
         <h3 class="modal__section-title">About the Role</h3>
-        <p>${job.description || ''}</p>
+        <p>${job.description || ""}</p>
       </section>
 
       <section class="modal__section">
@@ -98,22 +104,21 @@ function openJobDetail(jobId) {
   `;
 
   openOverlay(overlay);
-  overlay.setAttribute('aria-hidden', 'false');
-  modal.setAttribute('role', 'dialog');
-  modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', `${job.title} at ${job.company}`);
+  overlay.setAttribute("aria-hidden", "false");
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-label", `${job.title} at ${job.company}`);
 }
 
-
 function openApplyForm(jobId) {
-  const job = jobsData.find(j => j.id === jobId);
+  const job = jobsData.find((j) => j.id === jobId);
   if (!job) return;
 
-  const overlay = document.getElementById('apply-form-overlay');
-  const modal = document.getElementById('apply-form-modal');
+  const overlay = document.getElementById("apply-form-overlay");
+  const modal = document.getElementById("apply-form-modal");
   if (!overlay || !modal) return;
 
-  const logoColor = getLogoColor(job.logo || 'XX');
+  const logoColor = getLogoColor(job.logo || "XX");
 
   modal.innerHTML = `
     <div class="modal__handle" aria-hidden="true"></div>
@@ -127,7 +132,7 @@ function openApplyForm(jobId) {
     <header class="modal__header">
       <div class="modal__company-row">
         <div class="modal__logo job-card__logo--${logoColor}" aria-hidden="true">
-          ${job.logo || '??'}
+          ${job.logo || "??"}
         </div>
         <div>
           <h2 class="modal__title">Apply for ${job.title}</h2>
@@ -223,46 +228,46 @@ function openApplyForm(jobId) {
   `;
 
   openOverlay(overlay);
-  overlay.setAttribute('aria-hidden', 'false');
-  modal.setAttribute('role', 'dialog');
-  modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', `Apply for ${job.title}`);
+  overlay.setAttribute("aria-hidden", "false");
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-label", `Apply for ${job.title}`);
 
   initApplyForm(jobId);
 }
 
-
 function openOverlay(overlay) {
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  const modal = overlay.querySelector('.modal');
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  const modal = overlay.querySelector(".modal");
   setTimeout(() => {
-    const focusable = modal.querySelector('button, input, select, textarea, [tabindex]');
+    const focusable = modal.querySelector(
+      "button, input, select, textarea, [tabindex]",
+    );
     if (focusable) focusable.focus();
   }, 350);
 }
 
-
 function closeModal(overlayId) {
   const overlay = document.getElementById(overlayId);
   if (!overlay) return;
-  overlay.classList.remove('open');
-  overlay.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
 
-
 function initModals() {
-  document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', (e) => {
+  document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+    overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeModal(overlay.id);
     });
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.open')
-        .forEach(overlay => closeModal(overlay.id));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document
+        .querySelectorAll(".modal-overlay.open")
+        .forEach((overlay) => closeModal(overlay.id));
     }
   });
 }
