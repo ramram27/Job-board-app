@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="WorkBoard — Find your next engineering, design, or data role at top-tier companies.">
+  <title>Talent Bridge</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar__inner">
+
+          <a class="navbar__brand" href="#" aria-label="WorkBoard home">
+            <span class="navbar__brand-name">TalentBridge</span>
+          </a>
+
+          <nav class="navbar__nav" aria-label="Site sections">
+            <a href="#" class="navbar__nav-link active" aria-current="page">Jobs</a>
+            <a href="#" class="navbar__nav-link">Companies</a>
+            <a href="#" class="navbar__nav-link">Salaries</a>
+            <a href="#" class="navbar__nav-link">Resources</a>
+          </nav>
+
+          <div class="navbar__actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <a href="#" class="btn-primary"
+              style="font-size:var(--text-sm);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);">
+              Post a Job
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content" id="main-content">
+      <header class="hero" role="banner">
+        <div class="container">
+          <div class="hero__inner">
+            <h1 class="hero__title">
+              Find your next role. <br> noise, just opportunity
+            </h1>
+            <p class="hero__subtitle">
+              Browse hand-verified listings from top Companies hiring right now.
+            </p>
+
+            <div class="hero__stats" aria-label="Platform statistics">
+              <div class="stat-item">
+                <span class="stat-item__number">12</span>
+                <span class="stat-item__label">Open roles</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__number">48</span>
+                <span class="stat-item__label">Companies</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__number">7</span>
+                <span class="stat-item__label">remote positions</span>
+              </div>
+            </div>
+
+            <div class="search-bar" role="search" aria-label="Job search">
+              <div class="search-bar__field">
+                <div class="search-bar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg></div>
+                <input type="search" id="search-input" class="search-bar__input"
+                  placeholder="Job title, company, or skill..." aria-label="Search jobs" autocomplete="off">
+              </div>
+              <div class="search-bar__field">
+                <div class="search-bar__field-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg></div>
+                <select id="location-select" class="search-bar__location" aria-label="Filter by location">
+                  <option value="">All locations</option>
+                  <option value="Remote">Remote</option>
+                  <option value="San Francisco">San Francisco</option>
+                  <option value="New York">New York</option>
+                  <option value="Austin">Austin</option>
+                  <option value="London">London</option>
+                  <option value="Dublin">Dublin</option>
+                  <option value="Atlanta">Atlanta</option>
+                </select>
+              </div>
+              <button class="search-bar__btn" id="search-btn" type="button"><svg width="15" height="15"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg> Search</button>
+            </div>
+
+
+          </div>
+        </div>
+      </header>
+
+      <section class="jobs-layout" aria-label="Job listings">
+        <div class="container">
+          <div class="jobs-layout__inner">
+
+            <aside class="sidebar" aria-label="Job filters">
+              <div class="sidebar-toggle-row">
+                <span class="sidebar__title">Filters</span>
+                <button id="sidebar-toggle" class="btn-secondary"
+                  style="font-size:var(--text-xs);padding:var(--space-1) var(--space-3);" aria-expanded="false"
+                  aria-controls="sidebar-body">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="8" y1="12" x2="20" y2="12"></line>
+                    <line x1="12" y1="18" x2="20" y2="18"></line>
+                  </svg>
+                  Filters
+                </button>
+              </div>
+
+              <div id="sidebar-body" class="sidebar-body">
+                <div class="sidebar__heading">
+                  <span class="sidebar__title">Filters</span>
+                  <button class="sidebar__clear-btn" onclick="clearAllFilters()" aria-label="Clear all filters">
+                    Clear all
+                  </button>
+                </div>
+
+                <div class="filter-group">
+                  <div class="filter-group__label">
+                    Job Type
+                  </div>
+                  <div class="filter-group__body">
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-type" value="Full-time">
+                      <span class="checkbox-item__label">Full-time</span>
+                      <span class="checkbox-item__count">9</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-type" value="Part-time">
+                      <span class="checkbox-item__label">Part-time</span>
+                      <span class="checkbox-item__count">1</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-type" value="Contract">
+                      <span class="checkbox-item__label">Contract</span>
+                      <span class="checkbox-item__count">1</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-type" value="Internship">
+                      <span class="checkbox-item__label">Internship</span>
+                      <span class="checkbox-item__count">1</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="filter-group">
+                  <div class="filter-group__label">
+                    Work Mode
+                  </div>
+                  <div class="filter-group__body">
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-mode" value="Remote">
+                      <span class="checkbox-item__label">Remote</span>
+                      <span class="checkbox-item__count">7</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-mode" value="Hybrid">
+                      <span class="checkbox-item__label">Hybrid</span>
+                      <span class="checkbox-item__count">4</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-mode" value="On-site">
+                      <span class="checkbox-item__label">On-site</span>
+                      <span class="checkbox-item__count">1</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="filter-group">
+                  <div class="filter-group__label">Experience</div>
+                  <div class="filter-group__body">
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-level" value="Entry">
+                      <span class="checkbox-item__label">Entry</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-level" value="Mid">
+                      <span class="checkbox-item__label">Mid-level</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-level" value="Senior">
+                      <span class="checkbox-item__label">Senior</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" class="sidebar-checkbox" name="filter-level" value="Lead">
+                      <span class="checkbox-item__label">Lead / Manager</span>
+                    </label>
+                  </div>
+                </div>
+
+
+
+                <div class="filter-group" aria-labelledby="filter-salary-label">
+                  <div class="filter-group__label" role="button" tabindex="0" id="filter-salary-label"
+                    aria-expanded="true">
+                    <span class="filter-group__label-text">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                      </svg>
+                      Salary Range
+                    </span>
+                    <svg class="filter-group__toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="filter-group__body">
+                    <div class="range-input-wrapper">
+                      <input type="range" id="salary-range" class="range-input" min="50000" max="300000" step="10000"
+                        value="300000" aria-label="Maximum salary filter" aria-valuemin="50000" aria-valuemax="300000"
+                        aria-valuenow="300000">
+                      <div class="range-labels">
+                        <span>$50k</span>
+                        <span>$300k+</span>
+                      </div>
+                      <p class="range-value" id="salary-value">Any salary</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group__label">
+                  Category
+                </div>
+                <div class="filter-group__body">
+                  <label class="checkbox-item">
+                    <input type="checkbox" class="sidebar-checkbox" name="filter-cat" value="Engineering">
+                    <span class="checkbox-item__label">Engineering</span>
+                    <span class="checkbox-item__count">6</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" class="sidebar-checkbox" name="filter-cat" value="Design">
+                    <span class="checkbox-item__label">Design</span>
+                    <span class="checkbox-item__count">2</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" class="sidebar-checkbox" name="filter-cat" value="Data &amp; Analytics">
+                    <span class="checkbox-item__label">Data &amp; Analytics</span>
+                    <span class="checkbox-item__count">1</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" class="sidebar-checkbox" name="filter-cat" value="Marketing">
+                    <span class="checkbox-item__label">Marketing</span>
+                    <span class="checkbox-item__count">2</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" class="sidebar-checkbox" name="filter-cat" value="Product">
+                    <span class="checkbox-item__label">Product</span>
+                    <span class="checkbox-item__count">1</span>
+                  </label>
+                </div>
+              </div>
+
+            </aside>
+
+
+            <div class="content-area">
+
+              <div class="jobs-toolbar" role="toolbar" aria-label="Jobs toolbar">
+                <p class="results-count" id="results-count" aria-live="polite">
+                  Loading jobs…
+                </p>
+
+                <div class="toolbar-controls">
+                  <label for="sort-select" class="sr-only">Sort jobs by</label>
+                  <select id="sort-select" class="sort-select" aria-label="Sort jobs">
+                    <option value="recent">Most Recent</option>
+                    <option value="salary">Highest Salary</option>
+                    <option value="relevance">Relevance</option>
+                  </select>
+
+                  <div class="view-toggle" role="group" aria-label="Toggle list or grid view">
+                    <button class="view-toggle__btn active" data-view="list" aria-label="List view" aria-pressed="true">
+
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                      </svg>
+                    </button>
+                    <button class="view-toggle__btn" data-view="grid" aria-label="Grid view" aria-pressed="false">
+
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+
+              <div id="active-filters" class="active-filters" role="region" aria-label="Active filters"
+                aria-live="polite"></div>
+
+              <div id="jobs-container" role="feed" aria-label="Job listings" aria-busy="false">
+
+              </div>
+
+              <nav id="pagination" class="pagination" role="navigation" aria-label="Pagination">
+
+              </nav>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="modal-overlay" id="job-detail-overlay" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Job details">
+    <div class="modal" id="job-detail-modal" tabindex="-1">
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="apply-form-overlay" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Job application">
+    <div class="modal form-modal" id="apply-form-modal" tabindex="-1">
+
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/form.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+
+      const savedTheme = localStorage.getItem('wb-theme');
+      if (savedTheme) {
+        html.setAttribute('data-theme', savedTheme);
+        themeToggle.setAttribute('aria-pressed', savedTheme === 'dark' ? 'true' : 'false');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        themeToggle.setAttribute('aria-pressed', !isDark ? 'true' : 'false');
+        try { localStorage.setItem('wb-theme', newTheme); } catch { }
+      });
+
+
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 8) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+
+      initModals();
+
+
+      initFilters();
+
+    });
+  </script>
+
+</body>
+
+</html>

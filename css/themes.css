@@ -1,0 +1,82 @@
+[data-theme='dark'] {
+    --color-bg-primary: #141210;
+    --color-bg-secondary: #1C1916;
+    --color-bg-card: #211E1A;
+    --color-bg-sidebar: #1A1714;
+    --color-bg-input: #2A2520;
+    --color-bg-overlay: rgba(0, 0, 0, 0.7);
+    --color-bg-modal: #211E1A;
+
+    --color-text-primary: #F0EBE3;
+    --color-text-secondary: #B8ADA2;
+    --color-text-muted: #7A706A;
+    --color-text-inverse: #141210;
+
+    --color-border: #2E2A26;
+    --color-border-strong: #44403C;
+    --color-border-focus: #C4A882;
+
+
+    --color-accent: #D4963A;
+    --color-accent-hover: #E0A84A;
+    --color-accent-light: #2E2214;
+    --color-accent-text: #F0C880;
+
+    --color-teal: #3A9F8E;
+    --color-teal-light: #122420;
+
+    --color-coral: #E07060;
+    --color-coral-light: #2E1A18;
+
+    --color-indigo: #6A8FC5;
+    --color-indigo-light: #1A2030;
+
+    --color-success: #4EAD7A;
+    --color-success-light: #0E2A1C;
+
+    --color-error: #E05545;
+    --color-error-light: #2A100E;
+
+    --color-warning: #E09A3A;
+    --color-warning-light: #2A1E0A;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.25);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+    transition: transform var(--transition-base), opacity var(--transition-base);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.theme-toggle .icon-sun {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.theme-toggle .icon-moon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+[data-theme='dark'] .theme-toggle .icon-sun {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+[data-theme='dark'] .theme-toggle .icon-moon {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
